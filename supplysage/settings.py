@@ -12,6 +12,14 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
+# Gemini Copilot Configuration
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip()
+
+GEMINI_TIMEOUT_SECONDS = float(
+    os.environ.get("GEMINI_TIMEOUT_SECONDS", "20")
+)
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in ("1", "true", "yes")
 
@@ -42,6 +50,7 @@ INSTALLED_APPS = [
     "risk_management.apps.RiskManagementConfig",
     "simulation.apps.SimulationConfig",
     "dashboard.apps.DashboardConfig",
+    "copilot.apps.CopilotConfig",
 ]
 
 MIDDLEWARE = [
